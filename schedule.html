@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jadwal Pertandingan — NEXUS ARENA</title>
+  <meta name="description" content="Jadwal pertandingan e-sport NEXUS ARENA dengan status Live, Akan Datang, dan Selesai.">
+  <meta name="theme-color" content="#080B14">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="schedule">
+  <div id="nav-root"></div>
+
+  <main>
+    <header class="page-header">
+      <div class="container-xl">
+        <div class="crumb"><a href="index.html">Beranda</a><i class="bi bi-chevron-right"></i>Jadwal</div>
+        <h1>Jadwal Pertandingan</h1>
+        <p>Pantau seluruh pertandingan: waktu (WIB), tim yang bertanding, babak, dan status pertandingan secara real-time.</p>
+      </div>
+    </header>
+
+    <section class="section-sm">
+      <div class="container-xl">
+        <div class="toolbar">
+          <div class="chips" id="statusChips" role="group" aria-label="Filter status"></div>
+          <select id="gameSelect" class="form-select" style="max-width:200px" aria-label="Filter game"></select>
+          <div class="search-box"><i class="bi bi-search"></i><input type="search" id="schedSearch" class="form-control" placeholder="Cari turnamen / tim…" aria-label="Cari jadwal"></div>
+        </div>
+        <div id="schedList" aria-live="polite"></div>
+        <div class="empty-state d-none" id="schedEmpty">
+          <i class="bi bi-calendar-x"></i>
+          <h3 class="h5">Tidak ada pertandingan</h3>
+          <p>Tidak ada jadwal yang cocok dengan filter.</p>
+          <button type="button" class="btn-nx btn-nx-outline btn-sm" id="schedReset">Reset Filter</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turnamen — NEXUS ARENA</title>
+  <meta name="description" content="Daftar seluruh turnamen e-sport NEXUS ARENA. Filter berdasarkan game dan cari turnamen favoritmu.">
+  <meta name="theme-color" content="#080B14">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="tournament">
+  <div id="nav-root"></div>
+
+  <main>
+    <!-- Banner turnamen (gambar: assets/images/banner-tournament.jpg) -->
+    <header class="t-banner-wrap">
+      <div class="container-xl">
+        <h1 class="visually-hidden">Turnamen</h1>
+        <figure class="t-banner">
+          <img src="assets/images/banner-tournament.jpg" width="1672" height="941" alt="Banner turnamen NEXUS ARENA: Play, Compete, Be The Champion">
+          <a class="t-banner-cta" href="registration.html" aria-label="Daftar sekarang"></a>
+        </figure>
+        <p class="text-muted-nx mt-3 mb-0">Temukan turnamen yang sesuai dengan game dan levelmu. Klik detail untuk melihat peraturan, syarat, jadwal, dan hadiah.</p>
+      </div>
+    </header>
+
+    <section class="section-sm pt-4">
+      <div class="container-xl">
+        <!-- Filter kategori, pencarian, dan pengurutan -->
+        <div class="toolbar">
+          <div class="chips" id="gameChips" role="group" aria-label="Filter game"></div>
+          <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="search" id="searchInput" class="form-control" placeholder="Cari nama turnamen…" aria-label="Cari turnamen">
+          </div>
+          <select id="sortSelect" class="form-select" style="max-width:210px" aria-label="Urutkan">
+            <option value="date">Urutkan: Terdekat</option>
+            <option value="prize">Total hadiah tertinggi</option>
+            <option value="slots">Slot tersisa terbanyak</option>
+          </select>
+        </div>
+        <div class="result-info" id="resultInfo" aria-live="polite"></div>
+        <div class="row g-4" id="tGrid"></div>
+        <div class="empty-state d-none" id="emptyState">
+          <i class="bi bi-search"></i>
+          <h3 class="h5">Turnamen tidak ditemukan</h3>
+          <p>Coba kata kunci lain atau ubah filter game.</p>
+          <button type="button" class="btn-nx btn-nx-outline btn-sm" id="clearFilter">Reset Filter</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal detail turnamen -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title h6 text-uppercase" id="detailTitle" style="letter-spacing:.1em">Detail Turnamen</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body p-0" id="detailBody"></div>
+        <div class="modal-footer">
+          <span id="detailTicket"></span>
+          <button type="button" class="btn-nx btn-nx-ghost btn-sm" data-bs-dismiss="modal">Tutup</button>
+          <a class="btn-nx btn-sm" id="detailRegister" href="registration.html">Daftar Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-root"></div>
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

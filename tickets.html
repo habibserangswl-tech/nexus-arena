@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiket — NEXUS ARENA</title>
+  <meta name="description" content="Beli tiket final turnamen e-sport NEXUS ARENA dan dapatkan e-ticket instan (simulasi).">
+  <meta name="theme-color" content="#080B14">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="tickets">
+  <div id="nav-root"></div>
+
+  <main>
+    <header class="page-header">
+      <div class="container-xl">
+        <div class="crumb"><a href="index.html">Beranda</a><i class="bi bi-chevron-right"></i>Tiket</div>
+        <h1>Pemesanan Tiket</h1>
+        <p>Pilih event, jenis tiket, dan jumlah. Transaksi bersifat simulasi dan tersimpan di LocalStorage.</p>
+      </div>
+    </header>
+
+    <section class="section-sm">
+      <div class="container-xl">
+        <div class="event-tabs" id="eventTabs"></div>
+        <div class="nx-card event-banner" id="eventBanner"></div>
+
+        <div class="row g-4">
+          <!-- Daftar tiket -->
+          <div class="col-lg-8">
+            <h2 class="h5 text-uppercase mb-3" style="letter-spacing:.08em">Pilih Jenis Tiket</h2>
+            <div class="row g-4" id="ticketTypes"></div>
+          </div>
+
+          <!-- Ringkasan pemesanan -->
+          <div class="col-lg-4">
+            <div class="nx-card summary-card" id="summaryCard">
+              <h2 class="h6 text-uppercase mb-3" style="letter-spacing:.08em">Ringkasan Pemesanan</h2>
+              <div id="sumEmpty" class="empty-state py-4"><i class="bi bi-cart"></i>Pilih jenis tiket dengan menekan tombol <b>Beli Tiket</b>.</div>
+              <div id="sumForm" class="d-none">
+                <div class="kv"><span>Event</span><strong id="sumEvent"></strong></div>
+                <div class="kv"><span>Jenis tiket</span><strong id="sumType"></strong></div>
+                <div class="kv align-items-center"><span>Jumlah</span>
+                  <div class="qty"><button type="button" id="qtyMinus" aria-label="Kurangi">−</button><input type="text" id="qtyInput" value="1" readonly aria-label="Jumlah tiket"><button type="button" id="qtyPlus" aria-label="Tambah">+</button></div></div>
+                <div id="sumLines" class="mt-2"></div>
+                <div class="summary-total"><span class="text-muted-nx">Total</span><strong id="sumTotal">Rp 0</strong></div>
+
+                <form id="checkoutForm" class="mt-3" novalidate>
+                  <div class="mb-2 field"><label class="form-label" for="bName">Nama Pemesan</label><input type="text" id="bName" class="form-control" placeholder="Nama lengkap" autocomplete="name"><div class="invalid-feedback"></div></div>
+                  <div class="mb-2 field"><label class="form-label" for="bEmail">Email</label><input type="email" id="bEmail" class="form-control" placeholder="nama@email.com" autocomplete="email"><div class="invalid-feedback"></div></div>
+                  <div class="mb-3 field"><label class="form-label" for="bPhone">WhatsApp</label><input type="tel" id="bPhone" class="form-control" placeholder="08123456789" autocomplete="tel"><div class="invalid-feedback"></div></div>
+                  <div class="form-label">Metode Pembayaran (simulasi)</div>
+                  <label class="pay-opt active"><input type="radio" name="pay" value="qris" checked><i class="bi bi-qr-code"></i> QRIS</label>
+                  <label class="pay-opt"><input type="radio" name="pay" value="va"><i class="bi bi-bank"></i> Virtual Account</label>
+                  <label class="pay-opt"><input type="radio" name="pay" value="ewallet"><i class="bi bi-wallet2"></i> E-Wallet</label>
+                  <button type="submit" class="btn-nx btn-block btn-lg mt-3" id="payBtn"><i class="bi bi-lock"></i> Bayar Sekarang</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tiket saya -->
+        <div class="mt-5" id="my">
+          <h2 class="h5 text-uppercase mb-3" style="letter-spacing:.08em">Tiket Saya</h2>
+          <div class="nx-card p-3" id="myTickets"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="ticketModal" tabindex="-1" aria-labelledby="ticketTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title h6 text-uppercase" id="ticketTitle" style="letter-spacing:.1em">Bukti Tiket</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body" id="ticketBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn-nx btn-nx-ghost btn-sm" id="ticketPrint"><i class="bi bi-printer"></i> Cetak</button>
+          <button type="button" class="btn-nx btn-sm" data-bs-dismiss="modal">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-root"></div>
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk & Daftar — NEXUS ARENA</title>
+  <meta name="description" content="Masuk atau buat akun NEXUS ARENA (simulasi autentikasi front-end).">
+  <meta name="theme-color" content="#080B14">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+  <div id="nav-root"></div>
+
+  <main class="auth-wrap">
+    <!-- Sisi visual -->
+    <aside class="auth-art">
+      <span class="eyebrow mb-3">Akun Nexus Arena</span>
+      <h2>Bertanding.<br>Taklukkan.<br><span class="text-red">Jadilah Legenda.</span></h2>
+      <p class="text-muted-nx" style="max-width:420px">Satu akun untuk mendaftarkan tim, memesan tiket, dan memantau perjalanan juaramu.</p>
+      <div class="games">
+        <span class="logo-plate md"><img src="assets/images/mobile-legends.png" alt="Mobile Legends"></span>
+        <span class="logo-plate md"><img src="assets/images/valorant.png" alt="Valorant"></span>
+        <span class="logo-plate md"><img src="assets/images/free-fire.png" alt="Free Fire"></span>
+      </div>
+    </aside>
+
+    <!-- Sisi form -->
+    <section class="auth-form">
+      <div class="auth-box">
+        <!-- Form login / daftar akun -->
+        <div id="authForms">
+          <div class="auth-switch" id="authSwitch" role="tablist">
+            <button type="button" role="tab" data-show="login" class="active">Masuk</button>
+            <button type="button" role="tab" data-show="signup">Daftar</button>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <h1 class="h3 mb-1">Selamat datang kembali</h1>
+            <p class="text-muted-nx mb-4">Masuk untuk melanjutkan ke arena.</p>
+            <div class="mb-3 field"><label class="form-label" for="lEmail">Email</label><input type="email" id="lEmail" class="form-control" placeholder="nama@email.com" autocomplete="email"><div class="invalid-feedback"></div></div>
+            <div class="mb-3 field"><label class="form-label" for="lPass">Password</label>
+              <div class="position-relative"><input type="password" id="lPass" class="form-control" placeholder="Password" autocomplete="current-password"><button type="button" class="pw-toggle" data-target="lPass" aria-label="Tampilkan password"><i class="bi bi-eye"></i></button></div>
+              <div class="invalid-feedback"></div></div>
+            <button type="submit" class="btn-nx btn-block mb-3"><i class="bi bi-box-arrow-in-right"></i> Masuk</button>
+            <div class="member-info"><i class="bi bi-info-circle fs-5"></i><div>Akun demo: <b>demo@nexusarena.id</b> / <b>demo1234</b> <button type="button" class="btn btn-link p-0 ms-1 align-baseline text-cyan" id="fillDemo">isi otomatis</button></div></div>
+            <p class="text-center text-muted-nx mb-0">Belum punya akun? <a href="#" data-switch="signup">Daftar sekarang</a></p>
+          </form>
+
+          <form id="signupForm" class="d-none" novalidate>
+            <h1 class="h3 mb-1">Buat akun baru</h1>
+            <p class="text-muted-nx mb-4">Gratis dan hanya butuh satu menit.</p>
+            <div class="mb-3 field"><label class="form-label" for="sName">Nama Lengkap</label><input type="text" id="sName" class="form-control" placeholder="Nama lengkap" autocomplete="name"><div class="invalid-feedback"></div></div>
+            <div class="mb-3 field"><label class="form-label" for="sEmail">Email</label><input type="email" id="sEmail" class="form-control" placeholder="nama@email.com" autocomplete="email"><div class="invalid-feedback"></div></div>
+            <div class="mb-3 field"><label class="form-label" for="sPass">Password</label>
+              <div class="position-relative"><input type="password" id="sPass" class="form-control" placeholder="Min. 8 karakter, huruf & angka" autocomplete="new-password"><button type="button" class="pw-toggle" data-target="sPass" aria-label="Tampilkan password"><i class="bi bi-eye"></i></button></div>
+              <div class="pw-strength"><span id="pwBar"></span></div><small class="text-muted-nx" id="pwText"></small>
+              <div class="invalid-feedback"></div></div>
+            <div class="mb-3 field"><label class="form-label" for="sConfirm">Konfirmasi Password</label><input type="password" id="sConfirm" class="form-control" placeholder="Ulangi password" autocomplete="new-password"><div class="invalid-feedback"></div></div>
+            <div class="mb-3 field"><div class="form-check"><input class="form-check-input" type="checkbox" id="sAgree"><label class="form-check-label" for="sAgree">Saya menyetujui syarat & ketentuan NEXUS ARENA.</label></div><div class="invalid-feedback"></div></div>
+            <button type="submit" class="btn-nx btn-block mb-3"><i class="bi bi-person-plus"></i> Buat Akun</button>
+            <p class="text-center text-muted-nx mb-0">Sudah punya akun? <a href="#" data-switch="login">Masuk</a></p>
+          </form>
+          <p class="text-muted-nx small text-center mt-4 mb-0">Simulasi autentikasi front-end (LocalStorage). Jangan gunakan password asli.</p>
+        </div>
+
+        <!-- Tampilan setelah login -->
+        <div id="authDone" class="d-none text-center">
+          <div class="nx-avatar mx-auto mb-3" id="doneAvatar" style="width:72px;height:72px;font-size:1.6rem">U</div>
+          <h1 class="h3 mb-1" id="doneName"></h1>
+          <p class="text-muted-nx" id="doneEmail"></p>
+          <div class="d-grid gap-2 mt-4">
+            <a href="registration.html" class="btn-nx"><i class="bi bi-controller"></i> Daftarkan Tim</a>
+            <a href="tickets.html" class="btn-nx btn-nx-outline"><i class="bi bi-ticket-perforated"></i> Beli Tiket</a>
+            <button type="button" class="btn-nx btn-nx-ghost" id="doneLogout"><i class="bi bi-box-arrow-right"></i> Keluar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXUS ARENA — Bertanding. Taklukkan. Jadilah Legenda.</title>
+  <meta name="description" content="NEXUS ARENA: platform turnamen e-sport untuk pendaftaran tim, jadwal pertandingan, data peserta, dan tiket.">
+  <meta name="theme-color" content="#080B14">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <!-- Navbar disisipkan oleh script.js -->
+  <div id="nav-root"></div>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="container-xl">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="hero-eyebrow"><span class="pulse-dot"></span> Musim 1 · Pendaftaran Dibuka</span>
+            <h1>MASUK KE MEDAN LAGA.<br><span class="accent">RAIH KEJAYAANMU.</span></h1>
+            <p class="lead mb-4">NEXUS ARENA adalah platform turnamen e-sport terpadu: daftarkan timmu, pantau jadwal pertandingan real-time, lihat daftar peserta, dan amankan tiket final — semuanya dalam satu tempat.</p>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="tournament.html" class="btn-nx btn-lg"><i class="bi bi-trophy"></i> Jelajahi Turnamen</a>
+              <a href="registration.html" class="btn-nx btn-nx-outline btn-lg"><i class="bi bi-controller"></i> Ikut Turnamen</a>
+            </div>
+            <div class="hero-tagline">Bertanding. Taklukkan. Jadilah Legenda.</div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-panel">
+              <div class="label mb-3">Turnamen berikutnya dimulai dalam</div>
+              <div id="heroCountdown" class="mb-4"></div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span id="heroTLogo"></span>
+                <div><div class="font-head fw-bold" id="heroTName">—</div><small class="text-muted-nx" id="heroTDate"></small></div>
+              </div>
+              <a id="heroTLink" href="registration.html" class="btn-nx btn-block"><i class="bi bi-lightning-charge"></i> Amankan Slot Sekarang</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAME TITLES ================= -->
+    <section class="section-sm">
+      <div class="container-xl">
+        <div class="eyebrow mb-3">Game Resmi</div>
+        <div class="row g-3 justify-content-center" id="gameStrip"></div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED TOURNAMENT ================= -->
+    <section class="section" id="featured">
+      <div class="container-xl">
+        <div class="section-head d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <span class="eyebrow">Unggulan</span>
+            <h2 class="section-title">Turnamen Unggulan</h2>
+            <p class="section-sub">Turnamen unggulan dengan prize pool terbesar. Slot terbatas — daftar sebelum penuh.</p>
+          </div>
+          <a href="tournament.html" class="btn-nx btn-nx-outline btn-sm">Lihat Semua <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= STATISTICS ================= -->
+    <section class="section section-alt" id="stats">
+      <div class="container-xl">
+        <div class="section-head text-center">
+          <span class="eyebrow">Statistik Platform</span>
+          <h2 class="section-title">Dipercaya Komunitas Gamer</h2>
+        </div>
+        <div class="row g-4" id="statsRow">
+          <div class="col-6 col-lg-3 reveal"><div class="nx-card stat-card" style="--c:var(--red)"><div class="ico ico-red"><i class="bi bi-trophy-fill"></i></div><div class="num"><span class="counter" id="stT" data-count="0">0</span></div><div class="lbl">Total Turnamen</div></div></div>
+          <div class="col-6 col-lg-3 reveal"><div class="nx-card stat-card" style="--c:var(--cyan)"><div class="ico ico-cyan"><i class="bi bi-people-fill"></i></div><div class="num"><span class="counter" id="stTeams" data-count="0">0</span></div><div class="lbl">Tim Terdaftar</div></div></div>
+          <div class="col-6 col-lg-3 reveal"><div class="nx-card stat-card" style="--c:var(--purple)"><div class="ico ico-purple"><i class="bi bi-person-badge-fill"></i></div><div class="num"><span class="counter" id="stPlayers" data-count="0">0</span></div><div class="lbl">Total Pemain</div></div></div>
+          <div class="col-6 col-lg-3 reveal"><div class="nx-card stat-card" style="--c:var(--amber)"><div class="ico ico-amber"><i class="bi bi-cash-coin"></i></div><div class="num">Rp <span class="counter" id="stPrize" data-count="0">0</span> Jt</div><div class="lbl">Total Hadiah</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= UPCOMING MATCHES ================= -->
+    <section class="section" id="matches">
+      <div class="container-xl">
+        <div class="section-head d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <span class="eyebrow">Pusat Pertandingan</span>
+            <h2 class="section-title">Pertandingan Mendatang</h2>
+            <p class="section-sub">Pertandingan terdekat dan yang sedang berlangsung.</p>
+          </div>
+          <a href="schedule.html" class="btn-nx btn-nx-outline btn-sm">Jadwal Lengkap <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4" id="homeMatches"></div>
+      </div>
+    </section>
+
+    <!-- ================= WHY CHOOSE US ================= -->
+    <section class="section section-alt" id="why">
+      <div class="container-xl">
+        <div class="section-head text-center">
+          <span class="eyebrow">Kenapa Nexus Arena</span>
+          <h2 class="section-title">Kenapa Memilih Kami</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 reveal"><div class="nx-card hoverable feature-card"><span class="num-tag">01</span><div class="ico-red" style="width:52px;height:52px;display:grid;place-items:center;border-radius:12px;font-size:1.4rem"><i class="bi bi-lightning-charge-fill"></i></div><h3>Pendaftaran Mudah</h3><p>Daftarkan tim dalam hitungan menit dengan validasi otomatis dan bukti pendaftaran instan.</p></div></div>
+          <div class="col-md-6 col-lg-3 reveal"><div class="nx-card hoverable feature-card"><span class="num-tag">02</span><div class="ico-cyan" style="width:52px;height:52px;display:grid;place-items:center;border-radius:12px;font-size:1.4rem"><i class="bi bi-shield-check"></i></div><h3>Turnamen Profesional</h3><p>Format kompetisi terstruktur, aturan jelas, dan wasit netral untuk pertandingan yang adil.</p></div></div>
+          <div class="col-md-6 col-lg-3 reveal"><div class="nx-card hoverable feature-card"><span class="num-tag">03</span><div class="ico-purple" style="width:52px;height:52px;display:grid;place-items:center;border-radius:12px;font-size:1.4rem"><i class="bi bi-broadcast"></i></div><h3>Jadwal Real-Time</h3><p>Jadwal dan status pertandingan (Live, Akan Datang, Selesai) diperbarui otomatis agar kamu tidak ketinggalan laga.</p></div></div>
+          <div class="col-md-6 col-lg-3 reveal"><div class="nx-card hoverable feature-card"><span class="num-tag">04</span><div class="ico-amber" style="width:52px;height:52px;display:grid;place-items:center;border-radius:12px;font-size:1.4rem"><i class="bi bi-gem"></i></div><h3>Hadiah Kompetitif</h3><p>Prize pool besar dengan pembagian hadiah transparan untuk para juara.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section-sm">
+      <div class="container-xl">
+        <div class="cta-band reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8"><h2 class="mb-2">Siap jadi legenda berikutnya?</h2><p class="text-muted-nx mb-0">Daftarkan timmu sekarang atau amankan tiket final untuk menyaksikan langsung aksi terbaik.</p></div>
+            <div class="col-lg-4 d-flex flex-wrap gap-3 justify-content-lg-end">
+              <a href="registration.html" class="btn-nx">Daftar Tim</a>
+              <a href="tickets.html" class="btn-nx btn-nx-cyan">Beli Tiket</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer disisipkan oleh script.js -->
+  <div id="footer-root"></div>
+
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

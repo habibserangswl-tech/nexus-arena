@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Logo NEXUS ARENA (placeholder) — ganti dengan logo-nexus.png milik Anda bila ada -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF4655"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 3 57 17.5v29L32 61 7 46.5v-29L32 3Z" stroke="url(#g)" stroke-width="4"/>
+  <path d="M20 44V20h5l14 15.5V20h5v24h-5L25 28.5V44h-5Z" fill="#FFFFFF"/>
+  <path d="M44 20h5v5h-5z" fill="#00E5FF"/>
+</svg>
